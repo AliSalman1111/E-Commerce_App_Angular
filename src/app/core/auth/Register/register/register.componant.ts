@@ -3,6 +3,7 @@ import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, Validator
 import { error, log } from 'node:console';
 import { AuthService } from '../../service/athontication/auth.service';
 import { Router } from '@angular/router';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-register',
@@ -85,6 +86,22 @@ this.errorMessage.set(err.error.message);
 
 )
   
+
+
+}
+
+else{
+
+Swal.fire({
+  icon: "error",
+  title: "Oops...",
+  text: "Something went wrong!",
+  
+});
+
+
+this.registerForm.markAllAsTouched();
+
 
 
 }

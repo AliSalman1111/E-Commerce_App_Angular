@@ -43,15 +43,26 @@
       }
     </div>
    
-        <div>
+        <div class=" relative">
       <label for="password" class="block mb-2.5 text-sm font-medium text-heading">Password</label>
       <input
-        type="password"
+        [type]="flag===true?'password':'text'"
         id="email"
         formControlName="password"
         class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-green-600 focus:border-green-600 block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
        
       />
+
+      <span (click)="changeToggle()" class="absolute top-1/2 end-3">
+         <i
+         class="fas" [class]="{
+          'fa-eye':flag===true,
+          'fa-eye-slash':flag===false
+         }" ></i>
+      </span>
+
+      
+      
 
          @if (loginForm.get('password')?.errors && loginForm.get('password')?.touched) {
         

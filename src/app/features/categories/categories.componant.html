@@ -1,1 +1,29 @@
-<p>categories works!</p>
+
+
+
+   <div class="container ">
+
+    <div class="parent mt-7 grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 ">
+
+   @for(categiry of categoryList();track $index){
+          
+         <div>
+             <div class="img">
+                  <img class="h-75 w-full" [src]="categiry.image" [alt]="categiry.name" [title]="categiry.name">
+
+          </div>
+
+                         <h3 class="text-sm text-green-600">{{categiry.name}}</h3>
+         </div>
+}
+        </div>
+         </div>
+  
+
+
+
+
+
+
+
+

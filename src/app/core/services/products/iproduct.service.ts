@@ -11,8 +11,8 @@ export class IProductService {
 
   private  readonly httpClient=inject(HttpClient);
 
-  getProducts():Observable<ProductResponse> {
-    return this.httpClient.get<ProductResponse>(environment.base_url+'products');
+  getProducts(page:number=1 , limit:number=10):Observable<ProductResponse> {
+    return this.httpClient.get<ProductResponse>(environment.base_url+`products?page=${page}&limit=${limit}`);
   }
 
 

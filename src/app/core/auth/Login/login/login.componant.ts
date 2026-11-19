@@ -1,4 +1,4 @@
-import { Component, inject, signal, WritableSignal } from '@angular/core';
+import { Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
 import { AuthService } from '../../service/athontication/auth.service';
 import { Router } from '@angular/router';
 import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -9,7 +9,9 @@ import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, Validator
   templateUrl: './login.componant.html',
   styleUrl: './login.componant.css',
 })
-export class LoginComponant {
+export class LoginComponant implements OnInit{
+
+  flag:boolean=true;
 
   
   private readonly authService=inject(AuthService)
@@ -20,10 +22,20 @@ export class LoginComponant {
   isLouding:WritableSignal<boolean>=signal<boolean>(false);
 
 
+loginForm!:FormGroup;
 
 
 
-loginForm=new FormGroup(
+ngOnInit(): void {
+  this.loginInit()
+}
+
+
+
+
+ loginInit():void {
+
+  this.loginForm=new FormGroup(
   {
 
   email: new FormControl(null,[Validators.required, Validators.email]),
@@ -36,6 +48,9 @@ loginForm=new FormGroup(
 
 
 )
+
+  
+}
 
 
 LoginForm():void{
@@ -58,6 +73,10 @@ this.loginForm.reset();
     this.isLouding.set(false);
 
     this.errorMessage.set('');
+
+    localStorage.setItem('token',res.token);
+
+ this.authService.UserToken()
 
     setTimeout(() => {
       this.router.navigate(['/home']);
@@ -102,6 +121,12 @@ handelConfirmPassword(group:AbstractControl){
  }
 
   
+}
+
+changeToggle(){
+
+  this.flag= !this.flag
+
 }
 
 }

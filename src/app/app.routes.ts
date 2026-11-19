@@ -1,3 +1,4 @@
+import { userGuard } from './core/guards/user-guard';
 import { Routes } from '@angular/router';
 import { AuthLayoutComponant } from './core/layouts/auth-layout/auth-layout.componant';
 
@@ -12,6 +13,7 @@ import { BrandsComponant } from './features/brands/brands.componant';
 import { NotfoundComponant } from './features/notfound/notfound.componant';
 import { LoginComponant } from './core/auth/Login/login/login.componant';
 import { RegisterComponant } from './core/auth/Register/register/register.componant';
+import { authGuard } from './core/guards/auth-guard';
 
 export const routes: Routes = [
 
@@ -25,7 +27,7 @@ export const routes: Routes = [
     {
         path: '',
         component:AuthLayoutComponant,
-       
+       canActivate:[userGuard],
         children: [
             {
              path: 'login',
@@ -44,6 +46,7 @@ export const routes: Routes = [
     {
         path: '',
 component:MainLayoutComponant,
+canActivate:[authGuard],
         children: [
 
 
