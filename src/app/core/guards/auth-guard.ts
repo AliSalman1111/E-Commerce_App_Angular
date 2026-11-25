@@ -10,11 +10,16 @@ const id=inject(PLATFORM_ID)
 const router=inject(Router)
 
 
+
+
+
 if(isPlatformBrowser(id)){
 
   if(localStorage.getItem('token')){
     return true ;
   }
+
+
 
 
 }

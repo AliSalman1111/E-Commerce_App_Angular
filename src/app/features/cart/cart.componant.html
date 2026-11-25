@@ -1,1 +1,98 @@
-<p>cart works!</p>
+<section>
+    <div class="container md:mt-16 my-3">
+        <div class="parent grid  sm:grid-cols-12 gap-6">
+
+            <div class="col-span-8 bg-gray-200 rounded  p-2">
+                <div>
+                <div class="flex flex-wrap py-2  ">
+                        <h2>Cart </h2>
+                        <span class="ms-1">   {{ItemsList().products.length}}item </span>
+                </div>
+
+              <div>
+                
+                @for (item of ItemsList().products; track $index) {
+
+
+                      <div class="parent grid sm:grid-cols-12 p-3 rounded bg-light mb-3">
+
+                    <div class="col-span-1">
+
+                        <div>
+                            <img class="w-full" [src]="item.product.imageCover" [alt]="item.product.title">
+                        </div>
+
+                    </div>
+
+                    <div class="col-span-11 ms-2 ">
+<div class="flex flex-wrap justify-between items-center px-2">
+    
+                        <div>
+                            <h3>
+                              {{item.product.title}}
+                            </h3>
+                           <div class="flex flex-wrap  ">
+                             <div class=" border-2 rounded px-2">
+                                <button (click)="updateProduct(item.product._id,item.count-1)" class="cursor-pointer"><i class="fas fa-minus"></i></button>
+                                <span class="mx-2">{{item.count}}</span>
+                                <button (click)="updateProduct(item.product._id,item.count+1)" class="cursor-pointer"><i class="fas fa-plus"></i></button>
+
+                            </div>
+                         
+                            <button (click)="  removeProductFromCart(item.product._id)"  class="ms-2 cursor-pointer"><i class="fas fa-trash-can"></i></button>
+                           </div>
+
+                        
+                        </div>
+                          <span>
+                            {{item.price * item.count}} EGP
+                           </span>
+</div>
+                    </div>
+
+                </div> 
+
+
+
+
+
+                }
+                @empty {
+
+                    <h2>no data fount...</h2>
+                }
+
+          
+                
+
+
+              </div>
+
+
+
+                </div>
+
+            </div>
+
+            <div class="col-span-4 bg-gray-200 rounded p-2 h-fit " >
+
+                <div>
+                    <h2 class="py-2">
+                        Order Summary 
+                    </h2>
+
+                    <div class="flex flex-wrap justify-between py-2">
+                        <span>Price</span>
+                        <span>{{ItemsList().totalCartPrice}}</span>
+                    </div>
+
+                    <button class="btn-main w-full mt-auto">Prodeed to Checkout</button>
+                </div>
+
+            </div>
+
+
+
+        </div>
+    </div>
+</section>
