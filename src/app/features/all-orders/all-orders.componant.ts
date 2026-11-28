@@ -1,6 +1,6 @@
 import { Component, inject, OnInit, PLATFORM_ID, signal, WritableSignal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { CartService } from '../cart/services/cart.service';
+import { jwtDecode } from 'jwt-decode';
 import { OrdersService } from './services/orders.service';
 
 @Component({
@@ -9,6 +9,8 @@ import { OrdersService } from './services/orders.service';
   templateUrl: './all-orders.componant.html',
   styleUrl: './all-orders.componant.css',
 })
+
+
 export class AllOrdersComponant implements OnInit {
 
   private readonly ordersService = inject(OrdersService);
@@ -36,9 +38,12 @@ export class AllOrdersComponant implements OnInit {
 
     if (!token) return null;
 
-    const payload = JSON.parse(atob(token.split('.')[1]));
-
-    return payload.id;
+    try {
+      const payload = jwtDecode<{ id?: string }>(token);
+      return payload.id ?? null;
+    } catch {
+      return null;
+    }
 
   }
 

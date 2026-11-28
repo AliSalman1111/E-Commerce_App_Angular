@@ -57,6 +57,13 @@ onSubmitCeckout(paymentMethod: 'visa' | 'cash'): void {
         if (res.status === 'success') {
           window.open(res.session.url, '_self');
         }
+      },
+      error: (err) => {
+        Swal.fire({
+          icon: 'error',
+          title: 'Payment Failed',
+          text: err?.error?.message || 'Unable to start checkout session.',
+        });
       }
     });
 
@@ -68,17 +75,25 @@ onSubmitCeckout(paymentMethod: 'visa' | 'cash'): void {
     ).subscribe({
       next: (res) => {
         console.log('Cash response:', res);
-          Swal.fire({
+        const orderNumber = res?.data?.id ?? res?.data?._id ?? '';
+        Swal.fire({
           icon: 'success',
           title: 'Order Placed Successfully!',
-          text: `Your order number is ${res.data.id}`,
+          text: orderNumber ? `Your order number is ${orderNumber}` : '',
           showConfirmButton: false,
           timer: 2000
         }).then(() => {
-           this.cartService.totalItems.set(0);
+          this.cartService.totalItems.set(0);
 
           this.router.navigate(['/allorders']);
 
+        });
+      },
+      error: (err) => {
+        Swal.fire({
+          icon: 'error',
+          title: 'Order Failed',
+          text: err?.error?.message || 'Unable to place your order.',
         });
       }
     });

@@ -17,87 +17,72 @@ export class CartService {
   totalItems:WritableSignal<number>=signal<number>(0);
 
   
-  private readonly httpClient=inject(HttpClient)
-  private readonly plat=inject(PLATFORM_ID)
+  private readonly httpClient = inject(HttpClient);
+  private readonly plat = inject(PLATFORM_ID);
 
-  myheaders:object={};
-
-constructor(){
-  if(isPlatformBrowser(this.plat)){
-
-    this.myheaders={
-  headers:{
-    token:localStorage.getItem('token')!
-     }
+  private getHeaders(): { headers?: { token: string } } {
+    if (isPlatformBrowser(this.plat)) {
+      const token = localStorage.getItem('token');
+      if (token) {
+        return {
+          headers: {
+            token,
+          },
+        };
+      }
     }
+    return {};
+  }
 
-
-  
-}
-}
-
-  addToCart(id:string):Observable<IcartResponse>{
-
-    return this.httpClient.post<IcartResponse>(environment.base_url+'cart',
+  addToCart(id: string): Observable<IcartResponse> {
+    return this.httpClient.post<IcartResponse>(
+      environment.base_url + 'cart',
       {
-    productId: id
+        productId: id,
       },
-   this.myheaders
-    )
+      this.getHeaders()
+    );
   }
 
-
-  getUserCart():Observable<ICartItemsResponse>{
-
-    return this.httpClient.get<ICartItemsResponse>(environment.base_url+'cart',
-     this.myheaders
-    )
-
-
+  getUserCart(): Observable<ICartItemsResponse> {
+    return this.httpClient.get<ICartItemsResponse>(
+      environment.base_url + 'cart',
+      this.getHeaders()
+    );
   }
 
-  deleteItemFromCart(id:string):Observable<ICartItemsResponse>{
-
-   return this.httpClient.delete<ICartItemsResponse>(environment.base_url+`cart/${id}`,
-
-   this.myheaders
-   )
-
+  deleteItemFromCart(id: string): Observable<ICartItemsResponse> {
+    return this.httpClient.delete<ICartItemsResponse>(
+      environment.base_url + `cart/${id}`,
+      this.getHeaders()
+    );
   }
 
-
-  updateItem(id:string,count:number):Observable<ICartItemsResponse>{
-
-    return this.httpClient.put<ICartItemsResponse>(environment.base_url+`cart/${id}`,
+  updateItem(id: string, count: number): Observable<ICartItemsResponse> {
+    return this.httpClient.put<ICartItemsResponse>(
+      environment.base_url + `cart/${id}`,
       {
-    count: count
-}
-,
-this.myheaders
-    )
+        count: count,
+      },
+      this.getHeaders()
+    );
   }
 
-checkoutSession(cartId:string | null,checkoutData:object):Observable<PaymentDetailsResponse>{
-  return this.httpClient.post<PaymentDetailsResponse>(environment.base_url+`orders/checkout-session/${cartId}?url=${environment.app_url}`,
+  checkoutSession(cartId: string | null, checkoutData: object): Observable<PaymentDetailsResponse> {
+    return this.httpClient.post<PaymentDetailsResponse>(
+      environment.base_url + `orders/checkout-session/${cartId}?url=${environment.app_url}`,
+      checkoutData,
+      this.getHeaders()
+    );
+  }
 
-    checkoutData
-    ,
-this.myheaders
-  )
-  
-}
-
-
-
-paymentCash(cartId:string | null,checkoutData:object):Observable<any>{
-  return this.httpClient.post<any>(environment.base_url+`orders/${cartId}`,
-
-    checkoutData
-    ,
-this.myheaders
-  )
-  
-}
+  paymentCash(cartId: string | null, checkoutData: object): Observable<any> {
+    return this.httpClient.post<any>(
+      environment.base_url + `orders/${cartId}`,
+      checkoutData,
+      this.getHeaders()
+    );
+  }
 
 // createCashOrder(
 //   cartId: string | null,

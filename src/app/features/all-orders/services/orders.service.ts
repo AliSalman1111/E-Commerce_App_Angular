@@ -12,8 +12,11 @@ export class OrdersService {
 
 
 
-  getUserOrsers(id:string):Observable<any>{
-    return this.httpClient.get<any>(environment.base_url+`orders/user/${id}`)
-  }
+getUserOrsers(id: string): Observable<any> {
+  return this.httpClient.get<any>(
+    `${environment.base_url}orders/user/${id}?t=${Date.now()}`
+  );
+}
   
+
 }

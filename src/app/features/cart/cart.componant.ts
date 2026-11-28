@@ -9,11 +9,12 @@ import { RouterLink } from '@angular/router';
   templateUrl: './cart.componant.html',
   styleUrl: './cart.componant.css',
 })
+
 export class CartComponant implements OnInit {
 
   private readonly cartService=inject(CartService)
 
-  ItemsList:WritableSignal<ICartItems>=signal<ICartItems>({} as ICartItems );
+ItemsList: WritableSignal<ICartItems | null> = signal(null);
 
   ngOnInit(): void {
 

@@ -32,7 +32,7 @@ export class NavbarComponant {
 
 // this.totalNumber()
 
-  if (isPlatformBrowser(this.platformId)) {
+  if (isPlatformBrowser(this.platformId) && this.islogin && localStorage.getItem('token')) {
     this.totalNumber();
   }
 
@@ -44,7 +44,10 @@ this.cartService.getUserCart().subscribe({
 
   next:(res)=>[
      this.cartService.totalItems.set(res.numOfCartItems)    
-  ]
+  ],
+  error:()=>{
+     this.cartService.totalItems.set(0);
+  }
 
 
 
@@ -54,6 +57,7 @@ this.cartService.getUserCart().subscribe({
 
 signOut(): void {
   this.closeNavbar();
+  this.cartService.totalItems.set(0);
   this.authService.userSignOut();
 }
 
