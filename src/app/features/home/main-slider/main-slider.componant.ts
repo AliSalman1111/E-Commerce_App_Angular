@@ -9,21 +9,34 @@ import { OwlOptions, CarouselModule } from 'ngx-owl-carousel-o';
 })
 export class MainSliderComponant {
 
+ customOptions: OwlOptions = {
+  loop: true,
+  items: 1,
 
-  
-  customOptions: OwlOptions = {
-    loop: true,
-    mouseDrag: true,
-    touchDrag: true,
-    autoplay: true,
-    pullDrag: true,
-    autoplayTimeout:1500,
-    dots: true,
-    navSpeed: 700,
-    navText: ['', ''],
-   items:1,
-    nav: true
+  mouseDrag: true,
+  touchDrag: true,
+  pullDrag: true,
+
+  autoplay: true,
+  autoplayTimeout: 3000,
+  autoplayHoverPause: true,
+
+  smartSpeed: 700,
+
+  dots: true,
+  nav: true,
+  navSpeed: 700,
+  navText: ['', ''],
+
+  responsive: {
+    0: {
+      items: 1,
+      nav: false
+    },
+    768: {
+      items: 1,
+      nav: true
+    }
   }
-
-
+};
 }
