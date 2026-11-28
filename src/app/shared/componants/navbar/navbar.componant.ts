@@ -52,7 +52,18 @@ this.cartService.getUserCart().subscribe({
 
 }
 
-signOut():void{
-  this.authService.userSignOut()
+signOut(): void {
+  this.closeNavbar();
+  this.authService.userSignOut();
+}
+
+isMenuOpen: boolean = false;
+
+toggleNavbar(): void {
+  this.isMenuOpen = !this.isMenuOpen;
+}
+
+closeNavbar(): void {
+  this.isMenuOpen = false;
 }
 }
