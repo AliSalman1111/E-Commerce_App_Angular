@@ -32,6 +32,9 @@ export class ProductsComponant implements OnInit {
 
   }
 
+  
+
+
   getAllProduct():void{
      this.iProductService.getProducts(this.pagination.currentPage,this.pagination.itemsPerPage).subscribe( {
 

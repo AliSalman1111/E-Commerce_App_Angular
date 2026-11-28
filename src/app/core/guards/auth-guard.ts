@@ -19,13 +19,13 @@ if(isPlatformBrowser(id)){
     return true ;
   }
 
-
+else{
+ return router.parseUrl('/login')
+}
 
 
 }
 
- return router.parseUrl('/login')
-
-
+return true
 
 };

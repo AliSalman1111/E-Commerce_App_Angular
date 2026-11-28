@@ -1,11 +1,104 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
+import { CartService } from '../cart/services/cart.service';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-checkout',
-  imports: [],
+  imports: [ReactiveFormsModule],
   templateUrl: './checkout.componant.html',
   styleUrl: './checkout.componant.css',
 })
-export class CheckoutComponant {
+export class CheckoutComponant implements OnInit {
+
+  paymentMethod: 'visa' | 'cash' = 'visa';
+
+  private readonly router = inject(Router);
+
+
+  private readonly activatedRoute=inject(ActivatedRoute);
+  private readonly cartService=inject(CartService);
+
+  cartId:string | null=null;
+
+ngOnInit(): void {
+  this.getcartId();
+}
+
+checkoutForm:FormGroup=new FormGroup({
+  shippingAddress:new FormGroup({
+
+    details: new FormControl (null,[Validators.required]),
+    phone:new FormControl (null,[Validators.required]),
+    city:new FormControl (null,[Validators.required]),
+    
+    
+
+
+
+  })
+})
+
+onSubmitCeckout(paymentMethod: 'visa' | 'cash'): void {
+
+  if (this.checkoutForm.invalid) {
+    this.checkoutForm.markAllAsTouched();
+    return;
+  }
+
+  if (paymentMethod === 'visa') {
+
+    this.cartService.checkoutSession(
+      this.cartId,
+      this.checkoutForm.value
+    ).subscribe({
+      next: (res) => {
+        if (res.status === 'success') {
+          window.open(res.session.url, '_self');
+        }
+      }
+    });
+
+  } else if (paymentMethod === 'cash') {
+
+    this.cartService.paymentCash(
+      this.cartId,
+      this.checkoutForm.value
+    ).subscribe({
+      next: (res) => {
+        console.log('Cash response:', res);
+          Swal.fire({
+          icon: 'success',
+          title: 'Order Placed Successfully!',
+          text: `Your order number is ${res.data.id}`,
+          showConfirmButton: false,
+          timer: 2000
+        }).then(() => {
+           this.cartService.totalItems.set(0);
+
+          this.router.navigate(['/allorders']);
+
+        });
+      }
+    });
+
+  }
+
+}
+getcartId():void{
+  this.activatedRoute.paramMap.subscribe({
+    next:(urlprams)=>{
+
+      console.log(urlprams.get('id'))
+this.cartId=urlprams.get('id');
+    }
+  })
+}
+
+
+
+
+
 
 }

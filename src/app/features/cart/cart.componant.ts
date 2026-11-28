@@ -1,10 +1,11 @@
 import { Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
 import { CartService } from './services/cart.service';
 import { ICartItems } from './models/icart-items.interface';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-cart',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './cart.componant.html',
   styleUrl: './cart.componant.css',
 })

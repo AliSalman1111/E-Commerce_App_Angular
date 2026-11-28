@@ -1,0 +1,140 @@
+
+<section class="container mx-auto px-4 py-10">
+
+  <h2 class="text-3xl font-bold text-green-600 mb-8">
+    My Orders
+  </h2>
+
+  @for (order of orders(); track $index) {
+
+    <div class="bg-white shadow-md rounded-xl p-5 mb-6 border border-gray-200">
+
+      <!-- Order Header -->
+      <div class="flex flex-wrap justify-between items-center gap-4 border-b pb-4 mb-4">
+
+        <div>
+          <h3 class="text-lg font-bold">
+            Order #{{ order.id }}
+          </h3>
+
+          <p class="text-gray-500 text-sm">
+            {{ order.createdAt }}
+          </p>
+        </div>
+
+        <div class="flex gap-2">
+
+          <span
+            class="px-3 py-1 rounded-full text-sm"
+            [class.bg-green-100]="order.isPaid"
+            [class.text-green-700]="order.isPaid"
+            [class.bg-yellow-100]="!order.isPaid"
+            [class.text-yellow-700]="!order.isPaid">
+
+            {{ order.isPaid ? 'Paid' : 'Not Paid' }}
+
+          </span>
+
+          <span
+            class="px-3 py-1 rounded-full text-sm"
+            [class.bg-green-100]="order.isDelivered"
+            [class.text-green-700]="order.isDelivered"
+            [class.bg-gray-100]="!order.isDelivered"
+            [class.text-gray-600]="!order.isDelivered">
+
+            {{ order.isDelivered ? 'Delivered' : 'Not Delivered' }}
+
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- Order Details -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+
+        <div>
+          <p class="text-gray-500 text-sm">Payment Method</p>
+          <p class="font-semibold">
+            {{ order.paymentMethodType }}
+          </p>
+        </div>
+
+        <div>
+          <p class="text-gray-500 text-sm">Total Price</p>
+          <p class="font-bold text-green-600">
+            {{ order.totalOrderPrice }} EGP
+          </p>
+        </div>
+
+        <div>
+          <p class="text-gray-500 text-sm">Shipping City</p>
+          <p class="font-semibold">
+            {{ order.shippingAddress.city }}
+          </p>
+        </div>
+
+      </div>
+
+
+      <!-- Products -->
+      <h4 class="font-bold text-lg mb-4">
+        Order Items
+      </h4>
+
+      @for (item of order.cartItems; track item._id) {
+
+        <div class="flex items-center gap-4 border-t py-4">
+
+          <img
+            [src]="item.product.imageCover"
+            [alt]="item.product.title"
+            class="w-20 h-20 object-cover rounded-lg"
+          />
+
+          <div class="flex-1">
+
+            <h5 class="font-semibold">
+              {{ item.product.title }}
+            </h5>
+
+            <p class="text-gray-500 text-sm">
+              Brand: {{ item.product.brand.name }}
+            </p>
+
+            <p class="text-gray-500 text-sm">
+              Quantity: {{ item.count }}
+            </p>
+
+          </div>
+
+          <div class="font-bold text-green-600">
+            {{ item.price * item.count }} EGP
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  }
+  @empty {
+
+    <div class="text-center py-16">
+
+      <h3 class="text-2xl font-semibold text-gray-500">
+        No Orders Yet!
+      </h3>
+
+      <p class="text-gray-400 mt-2">
+        Start shopping and your orders will appear here.
+      </p>
+
+    </div>
+
+  }
+
+</section>
+

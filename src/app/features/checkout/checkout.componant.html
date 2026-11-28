@@ -1,1 +1,98 @@
-<p>checkout works!</p>
+<section class="bg-gray-200 my-16  md:w-1/2 mx-auto p-4">
+  <div>
+    <h2 class="text-green-600 text-3xl text-center font-medium">Checkout Now</h2>
+  </div>
+
+  <form [formGroup]="checkoutForm"  >
+
+ <div formGroupName="shippingAddress">
+           <div>
+      <label for="details" class="block mb-2.5 text-sm font-medium text-heading">Details</label>
+      <textarea
+     
+        id="details"
+       formControlName="details"
+        class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-green-600 focus:border-green-600 block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+       
+      > </textarea>
+
+        
+
+
+
+
+
+   
+    </div>
+            <div>
+      <label for="phone" class="block mb-2.5 text-sm font-medium text-heading">phone</label>
+      <input
+       formControlName="phone"
+        id="phone"
+        
+        class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-green-600 focus:border-green-600 block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+       
+      /> 
+
+        
+
+
+
+
+
+   
+    </div>
+    
+
+       
+    
+            <div>
+      <label for="city" class="block mb-2.5 text-sm font-medium text-heading">city</label>
+      <input
+       formControlName="city"
+        id="city"
+        
+        class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-green-600 focus:border-green-600 block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+       
+      /> 
+
+        
+
+
+
+
+
+   
+    </div>
+ </div>
+   
+  
+
+<div class="flex justify-end gap-3 mb-3">
+
+  <button
+    type="button"
+    (click)="onSubmitCeckout('visa')"
+    class="btn-main bg-green-600 px-3 py-1 mt-4"
+  >
+    Payment With Visa
+  </button>
+
+  <button
+    type="button"
+    (click)="onSubmitCeckout('cash')"
+    class="btn-main bg-blue-600 px-3 py-1 mt-4"
+  >
+    Cash On Delivery
+  </button>
+
+</div>
+
+
+
+
+
+  </form>
+</section>
+
+

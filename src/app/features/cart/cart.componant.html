@@ -86,7 +86,7 @@
                         <span>{{ItemsList().totalCartPrice}}</span>
                     </div>
 
-                    <button class="btn-main w-full mt-auto">Prodeed to Checkout</button>
+                    <button [routerLink]="['/checkout',ItemsList()._id]"  class="btn-main w-full mt-auto">Prodeed to Checkout</button>
                 </div>
 
             </div>

@@ -11,14 +11,19 @@ export const userGuard: CanActivateFn = (route, state) => {
 const router=inject(Router)
 
 
+
 if(isPlatformBrowser(id)){
 
-  if(localStorage.getItem('token')){
-  return  router.parseUrl('/home')
+  if(!localStorage.getItem('token')){
+    return true ;
   }
+
+else{
+ return router.parseUrl('/home')
+}
 
 
 }
 
- return true
+return true
 };

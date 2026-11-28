@@ -25,6 +25,9 @@ this.cartService.addToCart(id).subscribe({
   next:(res)=>{
 
     if(res.status==='success'){
+      
+this.cartService.totalItems.set(res.numOfCartItems);
+      
 
 this.toastrService.success(res.message,'FreshCart')
 
