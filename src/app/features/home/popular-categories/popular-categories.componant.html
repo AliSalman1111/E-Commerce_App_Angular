@@ -1,32 +1,25 @@
-<section class="pb-16 bg-gray-100">
+<section class="py-10 px-4 sm:px-8 lg:px-12 bg-white">
+  <div class="container mx-auto">
+    <h2 class="text-2xl mb-6 text-green-600 font-medium">Shop Popular Categories</h2>
 
-    <div class="container mx-auto" >  
-          <h2 class="text-2xl mb-5 pt-4 mt-5 text-green-600 font-medium">Shop Popular Categories </h2>
-
-<div>
-
-
-<owl-carousel-o [options]="customOptions">
-
-    @for (category of catecoryList() ; track category._id) {
-      <ng-template carouselSlide [id]="category._id">
-
-        <div>
-          <div class="img">
-                  <img class="h-75 w-full" [src]="category.image" [alt]="category.name" [title]="category.name">
-
+    <owl-carousel-o [options]="customOptions">
+      @for (category of catecoryList(); track category._id) {
+        <ng-template carouselSlide [id]="category._id">
+          <div class="bg-gray-50 border border-gray-200 rounded-lg overflow-hidden mx-1.5">
+            <div class="h-56 w-full overflow-hidden">
+              <img
+                class="h-full w-full object-cover"
+                [src]="category.image"
+                [alt]="category.name"
+                [title]="category.name"
+              />
+            </div>
+            <h3 class="text-sm font-medium text-green-700 p-2.5 text-center truncate">
+              {{ category.name }}
+            </h3>
           </div>
-
-                         <h3 class="text-sm text-green-600">{{category.name}}</h3>
-
-        </div>
-      </ng-template>
-    }
-
-  </owl-carousel-o>
-
-
-
-</div>
-    </div>
+        </ng-template>
+      }
+    </owl-carousel-o>
+  </div>
 </section>

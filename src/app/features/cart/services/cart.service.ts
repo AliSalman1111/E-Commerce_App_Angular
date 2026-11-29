@@ -44,6 +44,7 @@ export class CartService {
     );
   }
 
+
   getUserCart(): Observable<ICartItemsResponse> {
     return this.httpClient.get<ICartItemsResponse>(
       environment.base_url + 'cart',

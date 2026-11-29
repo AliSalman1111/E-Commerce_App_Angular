@@ -1,30 +1,34 @@
 
 
-<footer class="bg-gray-200 py-10">
-  <div class="w-11/12 mx-auto">
-    <h2 class="m-0 text-2xl">Get The FreshCart App</h2>
-    <p class="text-gray-500 text-sm">
+<footer class="bg-gray-100 border-t border-gray-200 py-10 mt-10">
+  <div class="w-11/12 max-w-screen-2xl mx-auto">
+    <h2 class="m-0 text-2xl font-medium text-gray-800">Get The FreshCart App</h2>
+    <p class="text-gray-500 text-sm mt-1">
       We Will Send You a Link, Open it on Your Phone to download the app
     </p>
 
-    <div class="flex items-center gap-3 text-nowrap py-2">
-      <input type="text" class="w-full rounded-lg border-gray-300" placeholder="Email" />
-      <button class="btn-main">Share App Link</button>
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 py-4 border-b border-gray-200">
+      <input
+        type="text"
+        class="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:border-green-600 focus:ring-green-600"
+        placeholder="Email .."
+      />
+      <button class="btn-main shrink-0">Share App Link</button>
     </div>
 
-    <div class="pay-details md:flex justify-between items-center my-5">
-      <div class="flex items-center gap-2">
-        <h3 class="text-sm m-0">Payment partners</h3>
-        <img src="/assets/images/amazon-pay.png" width="50px" alt="" />
-        <img src="/assets/images/American-Express-Color.png" width="50px" alt="" />
-        <img src="/assets/images/paypal.png" width="50px" alt="" />
-        <img src="/assets/images/mastercard.webp" width="50px" alt="" />
+    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 pt-5">
+      <div class="flex flex-wrap items-center gap-3">
+        <h3 class="text-sm font-medium text-gray-700 m-0">Payment Partners</h3>
+        <img src="/assets/images/amazon-pay.png" class="h-6 w-auto object-contain" alt="Amazon Pay" />
+        <img src="/assets/images/American-Express-Color.png" class="h-6 w-auto object-contain" alt="American Express" />
+        <img src="/assets/images/paypal.png" class="h-6 w-auto object-contain" alt="PayPal" />
+        <img src="/assets/images/mastercard.webp" class="h-6 w-auto object-contain" alt="Mastercard" />
       </div>
 
-      <div class="flex items-center gap-2">
-        <h3 class="h6 m-0">Get Deliveries with FreshCart</h3>
-        <img src="/assets/images/get-google-play.png" width="100px" alt="" />
-        <img src="/assets/images/get-apple-store.png" width="100px" alt="" />
+      <div class="flex flex-wrap items-center gap-3">
+        <h3 class="text-sm font-medium text-gray-700 m-0">Get Deliveries with FreshCart</h3>
+        <img src="/assets/images/get-google-play.png" class="h-8 w-auto object-contain" alt="Google Play" />
+        <img src="/assets/images/get-apple-store.png" class="h-8 w-auto object-contain" alt="App Store" />
       </div>
     </div>
   </div>

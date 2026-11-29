@@ -1,47 +1,48 @@
 
-<section class="container mx-auto px-4 py-10">
+<section class="container mx-auto max-w-5xl px-4 py-10">
 
-  <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
-    <h2 class="text-3xl font-bold text-green-600">
+  <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-gray-200">
+    <h2 class="text-2xl sm:text-3xl font-bold text-green-600">
       My Orders
     </h2>
 
     <button
       type="button"
       (click)="refreshOrders()"
-      class="px-4 py-2 text-sm font-medium text-white bg-green-600 rounded-lg hover:bg-green-700 cursor-pointer"
+      class="px-4 py-2 text-sm font-medium text-white bg-green-600 rounded-md hover:bg-green-700 cursor-pointer transition"
     >
+      <i class="fas fa-rotate-right me-1.5"></i>
       Refresh Orders
     </button>
   </div>
 
   @if (isConfirmingPayment()) {
-    <div class="bg-blue-50 border border-blue-200 text-blue-700 rounded-lg p-4 mb-6">
+    <div class="bg-blue-50 border border-blue-200 text-blue-800 rounded-lg p-4 mb-6 text-sm">
       Confirming your Visa payment and updating your orders...
     </div>
   }
 
   @for (order of orders(); track $index) {
 
-    <div class="bg-white shadow-md rounded-xl p-5 mb-6 border border-gray-200">
+    <div class="bg-white shadow-xs rounded-xl p-4 sm:p-6 mb-6 border border-gray-200">
 
       <!-- Order Header -->
-      <div class="flex flex-wrap justify-between items-center gap-4 border-b pb-4 mb-4">
+      <div class="flex flex-wrap justify-between items-center gap-3 border-b border-gray-200 pb-4 mb-4">
 
         <div>
-          <h3 class="text-lg font-bold">
+          <h3 class="text-lg font-bold text-gray-900">
             Order #{{ order.id }}
           </h3>
 
-          <p class="text-gray-500 text-sm">
+          <p class="text-gray-500 text-xs sm:text-sm">
             {{ order.createdAt }}
           </p>
         </div>
 
-        <div class="flex gap-2">
+        <div class="flex flex-wrap gap-2">
 
           <span
-            class="px-3 py-1 rounded-full text-sm"
+            class="px-3 py-1 rounded-md text-xs font-medium"
             [class.bg-green-100]="order.isPaid"
             [class.text-green-700]="order.isPaid"
             [class.bg-yellow-100]="!order.isPaid"
@@ -52,7 +53,7 @@
           </span>
 
           <span
-            class="px-3 py-1 rounded-full text-sm"
+            class="px-3 py-1 rounded-md text-xs font-medium"
             [class.bg-green-100]="order.isDelivered"
             [class.text-green-700]="order.isDelivered"
             [class.bg-gray-100]="!order.isDelivered"
@@ -68,25 +69,25 @@
 
 
       <!-- Order Details -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5 bg-gray-50 rounded-lg p-3.5">
 
         <div>
-          <p class="text-gray-500 text-sm">Payment Method</p>
-          <p class="font-semibold">
+          <p class="text-gray-500 text-xs uppercase">Payment Method</p>
+          <p class="font-semibold text-gray-800 capitalize">
             {{ order.paymentMethodType }}
           </p>
         </div>
 
         <div>
-          <p class="text-gray-500 text-sm">Total Price</p>
+          <p class="text-gray-500 text-xs uppercase">Total Price</p>
           <p class="font-bold text-green-600">
             {{ order.totalOrderPrice }} EGP
           </p>
         </div>
 
         <div>
-          <p class="text-gray-500 text-sm">Shipping City</p>
-          <p class="font-semibold">
+          <p class="text-gray-500 text-xs uppercase">Shipping City</p>
+          <p class="font-semibold text-gray-800">
             {{ order.shippingAddress?.city || '-' }}
           </p>
         </div>
@@ -95,50 +96,52 @@
 
 
       <!-- Products -->
-      <h4 class="font-bold text-lg mb-4">
+      <h4 class="font-semibold text-base text-gray-800 mb-3">
         Order Items
       </h4>
 
-      @for (item of order.cartItems; track item._id) {
+      <div class="divide-y divide-gray-100">
+        @for (item of order.cartItems; track item._id) {
 
-        <div class="flex items-center gap-4 border-t py-4">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4 py-3.5">
 
-          <img
-            [src]="item.product?.imageCover"
-            [alt]="item.product?.title"
-            class="w-20 h-20 object-cover rounded-lg"
-          />
+            <img
+              [src]="item.product?.imageCover"
+              [alt]="item.product?.title"
+              class="w-16 h-16 sm:w-20 sm:h-20 object-contain bg-gray-50 rounded-lg p-1 border border-gray-100"
+            />
 
-          <div class="flex-1">
+            <div class="flex-1 min-w-0">
 
-            <h5 class="font-semibold">
-              {{ item.product?.title }}
-            </h5>
+              <h5 class="font-semibold text-gray-900 truncate">
+                {{ item.product?.title }}
+              </h5>
 
-            <p class="text-gray-500 text-sm">
-              Brand: {{ item.product?.brand?.name }}
-            </p>
+              <p class="text-gray-500 text-sm">
+                Brand: {{ item.product?.brand?.name }}
+              </p>
 
-            <p class="text-gray-500 text-sm">
-              Quantity: {{ item.count }}
-            </p>
+              <p class="text-gray-500 text-sm">
+                Quantity: {{ item.count }}
+              </p>
+
+            </div>
+
+            <div class="font-bold text-green-600 whitespace-nowrap">
+              {{ item.price * item.count }} EGP
+            </div>
 
           </div>
 
-          <div class="font-bold text-green-600">
-            {{ item.price * item.count }} EGP
-          </div>
-
-        </div>
-
-      }
+        }
+      </div>
 
     </div>
 
   }
   @empty {
 
-    <div class="text-center py-16">
+    <div class="text-center py-16 bg-white border border-gray-200 rounded-xl">
 
       @if (isLoading() || isConfirmingPayment()) {
         <h3 class="text-2xl font-semibold text-gray-500">

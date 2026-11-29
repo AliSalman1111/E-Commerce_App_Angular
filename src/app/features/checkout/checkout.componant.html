@@ -1,99 +1,65 @@
-<section class="bg-gray-200 my-16  md:w-1/2 mx-auto p-4">
-  <div>
-    <h2 class="text-green-600 text-3xl text-center font-medium">Checkout Now</h2>
+<section class="w-[92%] sm:w-4/5 md:w-2/3 lg:w-1/2 max-w-2xl mx-auto my-10 bg-white border border-gray-200 rounded-xl shadow-xs p-6 sm:p-8">
+  <div class="mb-6 pb-3 border-b border-gray-200">
+    <h2 class="text-green-600 text-2xl sm:text-3xl text-center font-medium">Checkout Now</h2>
   </div>
 
-  <form [formGroup]="checkoutForm"  >
+  <form [formGroup]="checkoutForm" class="space-y-4">
+    <div formGroupName="shippingAddress" class="space-y-4">
+      <div>
+        <label for="details" class="block mb-1.5 text-sm font-medium text-gray-700">Address Details</label>
+        <textarea
+          id="details"
+          rows="3"
+          formControlName="details"
+          placeholder="Street, building, floor..."
+          class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-600 focus:border-green-600 block w-full px-3.5 py-2.5"
+        ></textarea>
+      </div>
 
- <div formGroupName="shippingAddress">
-           <div>
-      <label for="details" class="block mb-2.5 text-sm font-medium text-heading">Details</label>
-      <textarea
-     
-        id="details"
-       formControlName="details"
-        class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-green-600 focus:border-green-600 block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
-       
-      > </textarea>
+      <div>
+        <label for="phone" class="block mb-1.5 text-sm font-medium text-gray-700">Phone</label>
+        <input
+          id="phone"
+          type="tel"
+          formControlName="phone"
+          placeholder="01xxxxxxxxx"
+          class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-600 focus:border-green-600 block w-full px-3.5 py-2.5"
+        />
+      </div>
 
-        
-
-
-
-
-
-   
+      <div>
+        <label for="city" class="block mb-1.5 text-sm font-medium text-gray-700">City</label>
+        <input
+          id="city"
+          type="text"
+          formControlName="city"
+          placeholder="Cairo, Giza..."
+          class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-600 focus:border-green-600 block w-full px-3.5 py-2.5"
+        />
+      </div>
     </div>
-            <div>
-      <label for="phone" class="block mb-2.5 text-sm font-medium text-heading">phone</label>
-      <input
-       formControlName="phone"
-        id="phone"
-        
-        class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-green-600 focus:border-green-600 block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
-       
-      /> 
 
-        
+    <div class="flex flex-col sm:flex-row justify-end gap-3 pt-4 border-t border-gray-100">
+      <button
+        type="button"
+        [disabled]="isLoading()"
+        (click)="onSubmitCeckout('visa')"
+        class="btn-main bg-green-600 hover:bg-green-700 px-5 py-2.5 w-full sm:w-auto disabled:opacity-50"
+      >
+        <i class="far fa-credit-card me-1.5"></i>
+        Payment With Visa
+      </button>
 
-
-
-
-
-   
+      <button
+        type="button"
+        [disabled]="isLoading()"
+        (click)="onSubmitCeckout('cash')"
+        class="btn-main bg-slate-800 hover:bg-slate-900 px-5 py-2.5 w-full sm:w-auto disabled:opacity-50"
+      >
+        <i class="fas fa-money-bill-wave me-1.5"></i>
+        Cash On Delivery
+      </button>
     </div>
-    
-
-       
-    
-            <div>
-      <label for="city" class="block mb-2.5 text-sm font-medium text-heading">city</label>
-      <input
-       formControlName="city"
-        id="city"
-        
-        class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-green-600 focus:border-green-600 block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
-       
-      /> 
-
-        
-
-
-
-
-
-   
-    </div>
- </div>
-   
-  
-
-<div class="flex justify-end gap-3 mb-3">
-
-  <button
-    type="button"
-    [disabled]="isLoading()"
-    (click)="onSubmitCeckout('visa')"
-    class="btn-main bg-green-600 px-3 py-1 mt-4 disabled:opacity-50"
-  >
-    Payment With Visa
-  </button>
-
-  <button
-    type="button"
-    [disabled]="isLoading()"
-    (click)="onSubmitCeckout('cash')"
-    class="btn-main bg-blue-600 px-3 py-1 mt-4 disabled:opacity-50"
-  >
-    Cash On Delivery
-  </button>
-
-</div>
-
-
-
-
-
   </form>
 </section>
 

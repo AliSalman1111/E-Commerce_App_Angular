@@ -1,22 +1,30 @@
    
    
    
-   <div class="card overflow-hidden flex flex-col h-full ">
-       <div  [routerLink] = "['/details',cardProduct.slug ,cardProduct._id]" class="cursor-pointer">
-                 <img [src]="cardProduct.imageCover" [alt]="cardProduct.title">
-               <h3 class="text-sm text-green-600">{{cardProduct.category.name}}</h3>
-               <h4 class="pb-2">{{cardProduct.title.split(" ",2).join(" ")}}</h4>
-               <div class="flex flex-wrap text-center justify-between">
-                <span>{{cardProduct.price}}</span>
+<div class="card overflow-hidden flex flex-col h-full group">
+  <div [routerLink]="['/details', cardProduct.slug, cardProduct._id]" class="cursor-pointer flex-1 flex flex-col">
+    <div class="w-full h-52 mb-3 overflow-hidden rounded-md bg-gray-50 flex items-center justify-center p-2">
+      <img
+        [src]="cardProduct.imageCover"
+        [alt]="cardProduct.title"
+        class="h-full w-full object-contain group-hover:scale-105 transition duration-300"
+      />
+    </div>
+    <h3 class="text-xs font-medium text-green-600 mb-1">{{ cardProduct.category.name }}</h3>
+    <h4 class="font-medium text-gray-800 pb-2 line-clamp-1">{{ cardProduct.title.split(" ", 2).join(" ") }}</h4>
+    <div class="flex items-center justify-between mt-auto pt-1 pb-3 text-sm">
+      <span class="font-semibold text-gray-900">{{ cardProduct.price }} EGP</span>
 
-                <span> 
-                    <i class="fas fa-star text-yellow-500"></i>
-                    {{cardProduct.ratingsAverage}}   
-                </span>
-                </div>
-       </div>
-               <button class="btn-main w-full mt-auto" (click)="addItemToCard(cardProduct.id)">Add to Cart </button>
-            </div>
+      <span class="flex items-center gap-1 text-gray-700">
+        <i class="fas fa-star text-yellow-500"></i>
+        {{ cardProduct.ratingsAverage }}
+      </span>
+    </div>
+  </div>
+  <button class="btn-main w-full text-sm" (click)="addItemToCard(cardProduct.id)">
+    + Add to Cart
+  </button>
+</div>
 
 
 
