@@ -1,4 +1,5 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Component, inject, OnInit, PLATFORM_ID, signal, WritableSignal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CartService } from '../cart/services/cart.service';
@@ -15,12 +16,14 @@ export class CheckoutComponant implements OnInit {
   paymentMethod: 'visa' | 'cash' = 'visa';
 
   private readonly router = inject(Router);
+  private readonly platformId = inject(PLATFORM_ID);
 
 
   private readonly activatedRoute=inject(ActivatedRoute);
   private readonly cartService=inject(CartService);
 
   cartId:string | null=null;
+  isLoading: WritableSignal<boolean> = signal(false);
 
 ngOnInit(): void {
   this.getcartId();
@@ -42,10 +45,16 @@ checkoutForm:FormGroup=new FormGroup({
 
 onSubmitCeckout(paymentMethod: 'visa' | 'cash'): void {
 
+  if (this.isLoading()) {
+    return;
+  }
+
   if (this.checkoutForm.invalid) {
     this.checkoutForm.markAllAsTouched();
     return;
   }
+
+  this.isLoading.set(true);
 
   if (paymentMethod === 'visa') {
 
@@ -54,11 +63,20 @@ onSubmitCeckout(paymentMethod: 'visa' | 'cash'): void {
       this.checkoutForm.value
     ).subscribe({
       next: (res) => {
-        if (res.status === 'success') {
-          window.open(res.session.url, '_self');
+        if (res.status === 'success' && res.session?.url) {
+          if (isPlatformBrowser(this.platformId)) {
+            sessionStorage.setItem('pendingVisaCheckout', 'true');
+            if (this.cartId) {
+              sessionStorage.setItem('pendingVisaCartId', this.cartId);
+            }
+            window.location.href = res.session.url;
+          }
+        } else {
+          this.isLoading.set(false);
         }
       },
       error: (err) => {
+        this.isLoading.set(false);
         Swal.fire({
           icon: 'error',
           title: 'Payment Failed',
@@ -75,6 +93,7 @@ onSubmitCeckout(paymentMethod: 'visa' | 'cash'): void {
     ).subscribe({
       next: (res) => {
         console.log('Cash response:', res);
+        this.isLoading.set(false);
         const orderNumber = res?.data?.id ?? res?.data?._id ?? '';
         Swal.fire({
           icon: 'success',
@@ -90,6 +109,7 @@ onSubmitCeckout(paymentMethod: 'visa' | 'cash'): void {
         });
       },
       error: (err) => {
+        this.isLoading.set(false);
         Swal.fire({
           icon: 'error',
           title: 'Order Failed',

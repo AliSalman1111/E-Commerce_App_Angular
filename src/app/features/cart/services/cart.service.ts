@@ -2,7 +2,7 @@ import { platformBrowser } from '@angular/platform-browser';
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, PLATFORM_ID, WritableSignal, signal } from '@angular/core';
 import { Observable } from 'rxjs';
-import { environment } from '../../../../environments/environment.development';
+import { environment } from '../../../../environments/environment';
 import { IcartResponse } from '../models/icart.interface';
 import { ICartItemsResponse } from '../models/icart-items.interface';
 import { PaymentDetailsResponse } from '../models/payment-details.interface';
@@ -69,8 +69,12 @@ export class CartService {
   }
 
   checkoutSession(cartId: string | null, checkoutData: object): Observable<PaymentDetailsResponse> {
+    const returnUrl = isPlatformBrowser(this.plat)
+      ? window.location.origin
+      : environment.app_url;
+
     return this.httpClient.post<PaymentDetailsResponse>(
-      environment.base_url + `orders/checkout-session/${cartId}?url=${environment.app_url}`,
+      environment.base_url + `orders/checkout-session/${cartId}?url=${returnUrl}`,
       checkoutData,
       this.getHeaders()
     );

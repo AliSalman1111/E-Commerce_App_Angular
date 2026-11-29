@@ -72,16 +72,18 @@
 
   <button
     type="button"
+    [disabled]="isLoading()"
     (click)="onSubmitCeckout('visa')"
-    class="btn-main bg-green-600 px-3 py-1 mt-4"
+    class="btn-main bg-green-600 px-3 py-1 mt-4 disabled:opacity-50"
   >
     Payment With Visa
   </button>
 
   <button
     type="button"
+    [disabled]="isLoading()"
     (click)="onSubmitCeckout('cash')"
-    class="btn-main bg-blue-600 px-3 py-1 mt-4"
+    class="btn-main bg-blue-600 px-3 py-1 mt-4 disabled:opacity-50"
   >
     Cash On Delivery
   </button>
